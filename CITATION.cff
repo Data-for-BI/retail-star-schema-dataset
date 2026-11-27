@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please credit it as shown below."
+type: dataset
+title: "Corvellan Home & Living: a free retail dataset"
+authors:
+  - name: "Data for BI"
+    website: "https://dataforbi.com"
+version: "1.0.0"
+license: CC-BY-4.0
+url: "https://dataforbi.com/store/corvellan-home"
+repository-code: "https://github.com/Data-for-BI/retail-star-schema-dataset"
+keywords:
+  - retail
+  - dimensional model
+  - synthetic data
+  - power bi
+  - sql
