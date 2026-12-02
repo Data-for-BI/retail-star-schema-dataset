@@ -110,7 +110,7 @@ Joins marked *inactive* give a second path between the same tables, such as `att
 ### Download
 
 - **Parquet:** clone this repository, or download it as a ZIP from the green Code button. The tables are the `.parquet` files at the top of the repository.
-- **CSV:** [download the CSV archive](https://dataforbi.com/api/library/corvellan-home/download/corvellan-home-csv.zip) (111 MB) from the [kit's page](https://dataforbi.com/store/corvellan-home), or use the [Kaggle copy](https://www.kaggle.com/datasets/dataforbicom/retail-star-schema-for-power-bi-and-sql).
+- **CSV:** [download the CSV archive](https://dataforbi.com/api/library/corvellan-home/download/corvellan-home-csv.zip) (111 MB) from the [kit's page](https://dataforbi.com/store/corvellan-home), or use the [Kaggle copy](https://www.kaggle.com/datasets/dataforbicom/retail-sales-data-model-for-power-bi-and-sql).
 - **Both, in one ZIP each, with no account:** the [kit's page](https://dataforbi.com/store/corvellan-home) ([Parquet ZIP](https://dataforbi.com/api/library/corvellan-home/download/corvellan-home-parquet.zip)).
 
 ### Power BI
