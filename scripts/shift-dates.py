@@ -440,6 +440,66 @@ CONFIG = json.loads(r"""
           "holiday_output": null
         },
         {
+          "name": "retail_period",
+          "kind": "expression",
+          "expr": "pl.when(col('fiscal_week') <= 4).then(pl.lit(1)).when(col('fiscal_week') <= 9).then(pl.lit(2)).when(col('fiscal_week') <= 13).then(pl.lit(3)).when(col('fiscal_week') <= 17).then(pl.lit(4)).when(col('fiscal_week') <= 22).then(pl.lit(5)).when(col('fiscal_week') <= 26).then(pl.lit(6)).when(col('fiscal_week') <= 30).then(pl.lit(7)).when(col('fiscal_week') <= 35).then(pl.lit(8)).when(col('fiscal_week') <= 39).then(pl.lit(9)).when(col('fiscal_week') <= 43).then(pl.lit(10)).when(col('fiscal_week') <= 48).then(pl.lit(11)).otherwise(pl.lit(12)).cast(pl.Int32)",
+          "fiscal_field": null,
+          "fy_start_month": 2,
+          "fiscal_mode": "weeks_445",
+          "week_start": "sunday",
+          "holiday_output": null
+        },
+        {
+          "name": "retail_period_name",
+          "kind": "expression",
+          "expr": "pl.when(col('retail_period') == 1).then(pl.lit('February')).when(col('retail_period') == 2).then(pl.lit('March')).when(col('retail_period') == 3).then(pl.lit('April')).when(col('retail_period') == 4).then(pl.lit('May')).when(col('retail_period') == 5).then(pl.lit('June')).when(col('retail_period') == 6).then(pl.lit('July')).when(col('retail_period') == 7).then(pl.lit('August')).when(col('retail_period') == 8).then(pl.lit('September')).when(col('retail_period') == 9).then(pl.lit('October')).when(col('retail_period') == 10).then(pl.lit('November')).when(col('retail_period') == 11).then(pl.lit('December')).otherwise(pl.lit('January'))",
+          "fiscal_field": null,
+          "fy_start_month": 2,
+          "fiscal_mode": "weeks_445",
+          "week_start": "sunday",
+          "holiday_output": null
+        },
+        {
+          "name": "retail_quarter",
+          "kind": "expression",
+          "expr": "(((col('retail_period') - 1) // 3) + 1).cast(pl.Int32)",
+          "fiscal_field": null,
+          "fy_start_month": 2,
+          "fiscal_mode": "weeks_445",
+          "week_start": "sunday",
+          "holiday_output": null
+        },
+        {
+          "name": "retail_period_sort",
+          "kind": "expression",
+          "expr": "((col('fiscal_week_year').cast(pl.Int32) * 100) + col('retail_period').cast(pl.Int32)).cast(pl.Int32)",
+          "fiscal_field": null,
+          "fy_start_month": 2,
+          "fiscal_mode": "weeks_445",
+          "week_start": "sunday",
+          "holiday_output": null
+        },
+        {
+          "name": "retail_period_label",
+          "kind": "expression",
+          "expr": "pl.concat_str([pl.lit('FY'), col('fiscal_week_year').cast(pl.Utf8), pl.lit(' P'), col('retail_period').cast(pl.Utf8).str.zfill(2), pl.lit(' '), col('retail_period_name').str.slice(0, 3)])",
+          "fiscal_field": null,
+          "fy_start_month": 2,
+          "fiscal_mode": "weeks_445",
+          "week_start": "sunday",
+          "holiday_output": null
+        },
+        {
+          "name": "is_week_53",
+          "kind": "expression",
+          "expr": "col('fiscal_week') == 53",
+          "fiscal_field": null,
+          "fy_start_month": 2,
+          "fiscal_mode": "weeks_445",
+          "week_start": "sunday",
+          "holiday_output": null
+        },
+        {
           "name": "us_holiday_name",
           "kind": "holiday",
           "expr": null,
@@ -647,6 +707,7 @@ CONFIG = json.loads(r"""
       "date_key_columns": [],
       "derived_readouts": [],
       "month_columns": [],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [],
       "excluded_readouts": [],
@@ -675,6 +736,7 @@ CONFIG = json.loads(r"""
           "expr": null
         }
       ],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [],
       "excluded_readouts": [],
@@ -696,6 +758,7 @@ CONFIG = json.loads(r"""
       "date_key_columns": [],
       "derived_readouts": [],
       "month_columns": [],
+      "month_date_keys": {},
       "year_columns": [
         "launch_year"
       ],
@@ -713,6 +776,7 @@ CONFIG = json.loads(r"""
       "date_key_columns": [],
       "derived_readouts": [],
       "month_columns": [],
+      "month_date_keys": {},
       "year_columns": [
         "vendor_since_year"
       ],
@@ -737,6 +801,7 @@ CONFIG = json.loads(r"""
       "date_key_columns": [],
       "derived_readouts": [],
       "month_columns": [],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [],
       "excluded_readouts": [],
@@ -759,6 +824,7 @@ CONFIG = json.loads(r"""
       "date_key_columns": [],
       "derived_readouts": [],
       "month_columns": [],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [
         {
@@ -792,6 +858,7 @@ CONFIG = json.loads(r"""
       "date_key_columns": [],
       "derived_readouts": [],
       "month_columns": [],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [],
       "excluded_readouts": [],
@@ -816,6 +883,7 @@ CONFIG = json.loads(r"""
       "date_key_columns": [],
       "derived_readouts": [],
       "month_columns": [],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [],
       "excluded_readouts": [],
@@ -837,6 +905,7 @@ CONFIG = json.loads(r"""
       "date_key_columns": [],
       "derived_readouts": [],
       "month_columns": [],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [],
       "excluded_readouts": [],
@@ -869,6 +938,7 @@ CONFIG = json.loads(r"""
           "expr": "col('order_date').dt.month_start()"
         }
       ],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [],
       "excluded_readouts": [],
@@ -894,6 +964,7 @@ CONFIG = json.loads(r"""
       "date_key_columns": [],
       "derived_readouts": [],
       "month_columns": [],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [],
       "excluded_readouts": [],
@@ -918,6 +989,7 @@ CONFIG = json.loads(r"""
       "date_key_columns": [],
       "derived_readouts": [],
       "month_columns": [],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [],
       "excluded_readouts": [],
@@ -939,6 +1011,7 @@ CONFIG = json.loads(r"""
       "date_key_columns": [],
       "derived_readouts": [],
       "month_columns": [],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [],
       "excluded_readouts": [],
@@ -960,6 +1033,7 @@ CONFIG = json.loads(r"""
       "date_key_columns": [],
       "derived_readouts": [],
       "month_columns": [],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [],
       "excluded_readouts": [],
@@ -985,6 +1059,7 @@ CONFIG = json.loads(r"""
           "expr": null
         }
       ],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [],
       "excluded_readouts": [],
@@ -1033,6 +1108,7 @@ CONFIG = json.loads(r"""
           "expr": null
         }
       ],
+      "month_date_keys": {},
       "year_columns": [],
       "year_text_columns": [],
       "excluded_readouts": [],
@@ -2437,6 +2513,12 @@ CONFIG = json.loads(r"""
       "fiscal_week": "Int32",
       "fiscal_week_sort": "Int32",
       "fiscal_week_label": "String",
+      "retail_period": "Int32",
+      "retail_period_name": "String",
+      "retail_quarter": "Int32",
+      "retail_period_sort": "Int32",
+      "retail_period_label": "String",
+      "is_week_53": "Boolean",
       "us_holiday_name": "String",
       "is_us_holiday": "Boolean",
       "showrooms_closed_flag": "Boolean",
@@ -3594,6 +3676,15 @@ def _shift_plain(df: pl.DataFrame, table: dict, months: int, days: int, lag: int
         if spec["grain"] == "end":
             moved = moved.dt.month_end()
         df = df.with_columns(moved.alias(name))
+    for key, month in table.get("month_date_keys", {}).items():
+        # A key read off a month column names that month's day, so it is
+        # re-encoded from the moved month and keeps joining the right calendar row.
+        encoded = (
+            pl.col(month).dt.year().cast(pl.Int64) * 10000
+            + pl.col(month).dt.month().cast(pl.Int64) * 100
+            + pl.col(month).dt.day().cast(pl.Int64)
+        )
+        df = df.with_columns(encoded.cast(original_dtypes[key]).alias(key))
     year_shift = _year_shift(months, days, lag)
     if year_shift:
         # Year columns, and the years that names and codes carry ("Spring Sale
